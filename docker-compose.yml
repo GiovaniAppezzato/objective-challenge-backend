@@ -44,7 +44,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_DATABASE}
     ports:
-      - "${DB_PORT_EXTERNAL:-5433}:5432"
+      - "${DB_PORT_EXTERNAL:-5432}:5432"
     volumes:
       - objective_database_data:/var/lib/postgresql/data
     networks:
