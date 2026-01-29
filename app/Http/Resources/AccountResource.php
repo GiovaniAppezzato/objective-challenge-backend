@@ -16,7 +16,7 @@ class AccountResource extends JsonResource
     {
         return [
             'numero_conta' => $this->account_number,
-            'saldo' => (float) $this->balance,
+            'saldo' => from_cents($this->balance),
         ];
     }
 }
