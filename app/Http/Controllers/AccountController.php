@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\DTOs\AccountDTO;
 use App\Services\Account\AccountService;
 use App\Http\Resources\AccountResource;
-use App\Http\Requests\StoreAccountRequest;
+use App\Http\Requests\Account\StoreAccountRequest;
+use App\Http\Requests\Account\ShowAccountRequest;
 use Illuminate\Http\Response;
 
 class AccountController extends Controller
@@ -23,5 +24,14 @@ class AccountController extends Controller
         $account = $this->service->save($accountDTO);
 
         return new AccountResource($account, Response::HTTP_CREATED);
+    }
+
+    public function show(ShowAccountRequest $request): AccountResource
+    {
+        $accountNumber = $request->validated()['numero_conta'];
+
+        $account = $this->service->find($accountNumber);
+
+        return new AccountResource($account);
     }
 }

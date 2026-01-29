@@ -3,9 +3,11 @@
 namespace App\Services\Account;
 
 use App\DTOs\AccountDTO;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Account;
 
 interface AccountServiceInterface
 {
-    public function save(AccountDTO $accountDTO): Model;
+    public function save(AccountDTO $accountDTO): Account;
+
+    public function find(int $accountNumber): Account;
 }

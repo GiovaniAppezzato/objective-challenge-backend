@@ -4,7 +4,7 @@ namespace App\Services\Account;
 
 use App\DTOs\AccountDTO;
 use App\Repositories\Account\AccountRepository;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Account;
 
 class AccountService implements AccountServiceInterface
 {
@@ -12,8 +12,13 @@ class AccountService implements AccountServiceInterface
         protected AccountRepository $repository,
     ) {}
 
-    public function save(AccountDTO $accountDTO): Model
+    public function save(AccountDTO $accountDTO): Account
     {
         return $this->repository->save($accountDTO);
+    }
+
+    public function find(int $accountNumber): Account
+    {
+        return $this->repository->find($accountNumber);
     }
 }

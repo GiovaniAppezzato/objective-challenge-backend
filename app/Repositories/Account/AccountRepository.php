@@ -4,7 +4,6 @@ namespace App\Repositories\Account;
 
 use App\DTOs\AccountDTO;
 use App\Models\Account;
-use Illuminate\Database\Eloquent\Model;
 
 class AccountRepository implements AccountRepositoryInterface
 {
@@ -12,8 +11,13 @@ class AccountRepository implements AccountRepositoryInterface
         protected Account $model
     ) {}
 
-    public function save(AccountDTO $accountDTO): Model
+    public function save(AccountDTO $accountDTO): Account
     {
         return $this->model->create($accountDTO->toArray());
+    }
+
+    public function find(int $accountNumber): Account
+    {
+        return $this->model->where('account_number', $accountNumber)->firstOrFail();
     }
 }
