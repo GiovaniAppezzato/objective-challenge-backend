@@ -6,7 +6,7 @@ class DebitCardFeeCalculator implements FeeCalculatorInterface
 {
     public function calculate(int $amount): int
     {
-        $percentage = 3.00;
+        $percentage = (float) config('services.transaction.fees.debit_card');
 
         return $amount * $percentage / 100;
     }

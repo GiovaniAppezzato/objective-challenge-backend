@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'transaction' => [
+        'fees' => [
+            'debit_card' => env('DEBIT_CARD_FEE_PERCENT'),
+            'credit_card' => env('CREDIT_CARD_FEE_PERCENT'),
+            'pix' => env('PIX_FEE_PERCENT'),
+        ],
+    ]
 ];

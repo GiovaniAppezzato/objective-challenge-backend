@@ -6,6 +6,8 @@ class PixFeeCalculator implements FeeCalculatorInterface
 {
     public function calculate(int $amount): int
     {
-        return 0;
+        $percentage = (float) config('services.transaction.fees.pix');
+
+        return $amount * $percentage / 100;
     }   
 }
