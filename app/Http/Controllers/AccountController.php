@@ -19,7 +19,10 @@ class AccountController extends Controller
     {
         $validated = $request->validated();
 
-        $accountDTO = AccountDTO::fromStoreRequest($validated);
+        $accountDTO = new AccountDTO(
+            account_number: $validated['numero_conta'],
+            balance: to_cents($validated['saldo']),  
+        );
 
         $account = $this->service->save($accountDTO);
 
