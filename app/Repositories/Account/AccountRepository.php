@@ -20,4 +20,9 @@ class AccountRepository implements AccountRepositoryInterface
     {
         return $this->model->where('account_number', $accountNumber)->firstOrFail();
     }
+
+    public function updateBalance(int $accountId, int $newBalance): void
+    {
+        $this->model->where('id', $accountId)->update(['balance' => $newBalance]);
+    }
 }
