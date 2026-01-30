@@ -29,8 +29,6 @@ setup:
 build:
 	@echo "$(YELLOW)Creating container network...$(RESET)"
 	@docker network create --driver bridge app-network || true
-	@echo "$(YELLOW)Copying env files...$(RESET)"
-	@test -f .env || cp .env.example .env
 	@echo "$(YELLOW)Preparing directories...$(RESET)"
 	@mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache
 	@mkdir -p storage/logs/laravel storage/logs/nginx
