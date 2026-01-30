@@ -64,11 +64,13 @@ make setup
 #### Setup sem o Make
 <sup>Nesse caso, será necessário executar todos os comandos manualmente, na seguinte sequência:</sup>
 ```
+docker network create --driver bridge app-network
+
 docker compose up -d --build
 
 docker compose exec app bash
 
-composer install --no-dev --no-progress -a
+composer install
 
 php artisan key:generate --ansi
 
