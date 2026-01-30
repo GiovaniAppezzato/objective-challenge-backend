@@ -7,6 +7,7 @@ use App\Services\Account\AccountService;
 use App\Http\Resources\AccountResource;
 use App\Http\Requests\Account\StoreAccountRequest;
 use App\Http\Requests\Account\ShowAccountRequest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
 class AccountController extends Controller
@@ -15,7 +16,7 @@ class AccountController extends Controller
         protected AccountService $service
     ) {}
 
-    public function store(StoreAccountRequest $request): AccountResource
+    public function store(StoreAccountRequest $request): JsonResponse
     {
         $validated = $request->validated();
 
@@ -26,7 +27,7 @@ class AccountController extends Controller
 
         $account = $this->service->save($accountDTO);
 
-        return new AccountResource($account, Response::HTTP_CREATED);
+        return response()->json(new AccountResource($account), Response::HTTP_CREATED);
     }
 
     public function show(ShowAccountRequest $request): AccountResource

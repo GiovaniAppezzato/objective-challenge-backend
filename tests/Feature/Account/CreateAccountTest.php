@@ -12,10 +12,10 @@ class CreateAccountTest extends TestCase
 
     public function test_it_can_create_an_account_successfully(): void
     {
-        $payload = [
-            'numero_conta' => $accountNumber = 234,
-            'saldo' => $balance = 180.37,
-        ];
+        $accountNumber = 234;
+        $balance = 180.37;
+
+        $payload = $this->buildPayload($accountNumber, $balance);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -33,10 +33,9 @@ class CreateAccountTest extends TestCase
 
     public function test_it_can_create_an_account_with_zero_balance(): void
     {
-        $payload = [
-            'numero_conta' => $accountNumber = 234,
-            'saldo' => 0,
-        ];
+        $accountNumber = 234;
+
+        $payload = $this->buildPayload($accountNumber, 0);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -54,10 +53,10 @@ class CreateAccountTest extends TestCase
 
     public function test_it_can_create_an_account_with_decimal_balance(): void
     {
-        $payload = [
-            'numero_conta' => $accountNumber = 234,
-            'saldo' => $balance = 1250.99,
-        ];
+        $accountNumber = 234;
+        $balance = 1250.99;
+
+        $payload = $this->buildPayload($accountNumber, $balance);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -76,9 +75,9 @@ class CreateAccountTest extends TestCase
     public function test_it_can_create_multiple_different_accounts(): void
     {
         $accounts = [
-            ['numero_conta' => 123, 'saldo' => 100.00],
-            ['numero_conta' => 456, 'saldo' => 200.00],
-            ['numero_conta' => 789, 'saldo' => 300.00],
+            $this->buildPayload(123, 100.00),
+            $this->buildPayload(456, 200.00),
+            $this->buildPayload(789, 300.00),
         ];
 
         foreach ($accounts as $account) {
@@ -91,9 +90,7 @@ class CreateAccountTest extends TestCase
 
     public function test_it_fails_to_create_account_without_account_number(): void
     {
-        $payload = [
-            'saldo' => 100.00,
-        ];
+        $payload = $this->buildPayload(balance: 100.00);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -103,9 +100,7 @@ class CreateAccountTest extends TestCase
 
     public function test_it_fails_to_create_account_without_balance(): void
     {
-        $payload = [
-            'numero_conta' => 234,
-        ];
+        $payload = $this->buildPayload(accountNumber: 234);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -115,10 +110,7 @@ class CreateAccountTest extends TestCase
 
     public function test_it_fails_to_create_account_with_invalid_account_number_type(): void
     {
-        $payload = [
-            'numero_conta' => 'abc',
-            'saldo' => 100.00,
-        ];
+        $payload = $this->buildPayload('ABC', 100.00);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -128,10 +120,7 @@ class CreateAccountTest extends TestCase
 
     public function test_it_fails_to_create_account_with_invalid_balance_type(): void
     {
-        $payload = [
-            'numero_conta' => 234,
-            'saldo' => 'invalid',
-        ];
+        $payload = $this->buildPayload(234, 'invalid');
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -161,10 +150,7 @@ class CreateAccountTest extends TestCase
             'balance' => 100.00,
         ]);
 
-        $payload = [
-            'numero_conta' => $duplicateAccountNumber,
-            'saldo' => 200.00,
-        ];
+        $payload = $this->buildPayload($duplicateAccountNumber, 200.00);
 
         $response = $this->postJson('/api/conta', $payload);
 
@@ -172,5 +158,13 @@ class CreateAccountTest extends TestCase
             ->assertJsonValidationErrors(['numero_conta']);
 
         $this->assertEquals(1, Account::where('account_number', $duplicateAccountNumber)->count());
+    }
+
+    private function buildPayload($accountNumber = null, $balance = null): array 
+    {
+        return array_filter([
+            'numero_conta'    => $accountNumber,
+            'saldo'           => $balance,
+        ], fn ($value) => $value !== null);
     }
 }

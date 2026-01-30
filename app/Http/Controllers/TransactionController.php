@@ -6,6 +6,7 @@ use App\Enums\PaymentMethodEnum;
 use App\Http\Resources\AccountResource;
 use App\Services\Transaction\TransactionService;
 use App\Http\Requests\Transaction\StoreTransactionRequest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
 class TransactionController extends Controller
@@ -14,7 +15,7 @@ class TransactionController extends Controller
         protected TransactionService $service
     ) {}
 
-    public function store(StoreTransactionRequest $request): AccountResource
+    public function store(StoreTransactionRequest $request): JsonResponse
     {
         $validated = $request->validated();
 
@@ -26,6 +27,6 @@ class TransactionController extends Controller
             paymentMethod: $paymentMethod,
         );
 
-        return new AccountResource($account, Response::HTTP_CREATED);
+        return response()->json(new AccountResource($account), Response::HTTP_CREATED);
     }
 }

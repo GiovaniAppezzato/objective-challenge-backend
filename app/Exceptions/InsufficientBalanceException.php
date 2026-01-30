@@ -6,8 +6,14 @@ use Exception;
 
 class InsufficientBalanceException extends Exception
 {
-    public function __construct(string $message = 'Saldo insuficiente para realizar a transação.')
+    protected $message = 'Saldo insuficiente para realizar a transação.';
+
+    protected $code = 404;
+
+    public function render()
     {
-        parent::__construct($message);
+        return response()->json([
+            'message' => $this->message,
+        ], $this->code);
     }
 }
